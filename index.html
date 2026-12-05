@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e11d48" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAFSElEQVR4nO3dbXbTSBAF0GbObAOzHVhx2A5hIfCD6TMBbEcf3erqrns34Ir0nkqWE6cUAAAAAIClfRg9wB7fPn7+MXoGtvn0/esU2Qo7pLCvJ2IpQg0k9HlEKUOIIQQ/r9FFGPrigk81qghDXlTweeTqIlz6YoLPVlcV4Z8rXqQU4Wefq/LSvWWCz1k9t0HXDSD8tNAzR90KIPy01CtPXQog/PTQI1fNCyD89NQ6X00LIPxcoWXOmhVA+LlSq7w1KYDwM0KL3J0ugPAz0tn8nSqA8BPBmRxe9qsQENHhArj6E8nRPB4qgPAT0ZFcugUitd0FcPUnsr35tAFIbVcBXP2ZwZ6c2gCktrkArv7MZGtebQBS21QAV39mtCW3NgCpKQCpvft1E5Fuf26vL6NHKK+3L6NHeJfj9LtnX6syRQEinNA/RTrBleN037MChL8FinhSS4k3V7R5qqhzVaELEP3gRZkvyhyPRJ4vdAGgt6cFGHn/H/mq8dboOUe//lYj53yWYxuA1BSA1P4dPcBRVz5em+U24x7H6TkbgNQUgNQUgNQUgNQUgNSmfQr0yJknERF+cesqjtMvNgCpKQCpKQCpKQCpKQCpKQCpKQCpKQCpKQCpKQCpKQCpKQCpKQCpKQCpLffr0Cv9qm5PjtMvNgCpKQCpKQCpKQCpKQCpTfsUaMav4RvBcXrOBiA1BSC1sAWY5YOa0XOOfv2tos4ZtgBwhdAFiHrVqKLMF2WORyLPF7oApcQ9eNHmijZPFXWu6uk/yo7wT7LfivBIL/oJLcVxuufRP8ueqgBw1KMChL8Fgp4UgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUgNQUYBERvg1uRgqwkNvriyLspAALUoLtFGBRtsE2CrA4RXhOAZJQgvum+jepEU5itO+936Mev5l/htamKECE4FcrhGiFn6GV8LdAkcL/VtS59ljhZzgrdAGin6Do822R/U1y6AJwnaxFCFuAWU7GLHNutdrP856wBWCcTNtAAXgoQxGmeAx6z5WP8FYPwXtury/LPjK1Adhk1W2gAOyyWhEUgENWKYECcNgK20ABOG3mIkz7FOiRMydi1ScdV5nxaZENQFOzbQMFoItZiqAAdBW9BApAd5G3wXJvgokn8htjG4CuIoe/FBuATqIHv1IAmpol+JVbIJqZLfyl2AA0MGPwKwXgsJmDX7kF4pAVwl+KDcBOqwS/UgA2WS341XIFWPVEjbTyMV2uALSzcvArBeAvGYJfeQrEbzKFvxQbgP9kC36lAMllDX41bQGi/oHFTLKHv5SJC8Bxgv8/BUhE8P/29CnQp+9fP1w1yJ9mOVnmjO9Zjm2AxWUO/hahPweIfvIiz/d6+xJ6vihCF6CUuCGLOlcpsWeLZopboHpCIzz6jByuyLNFtelN7rePn3/0HgR6eO9BTvhbIOhJAUhtUwFGfh4AR23JrQ1AapsLYAswk615tQFIbVcBbAFmsCenNgCp7S6ALUBke/NpA5DaoQLYAkR0JJeHN4ASEMnRPLoFIrVTBbAFiOBMDk9vACVgpLP5a3ILpASM0CJ3zd4DKAFXapW3pm+ClYArtMxZ86dASkBPrfPV5TGoEtBDj1x1+xxACWipV566fhCmBLTQM0eXBdRXq7DXFRfQy34VwjZgj6vyMiSUtgGPXH2hHHpVVgSqUXcIIW5LFCGv0bfGIQpQKUIeo4NfhRjiHmVYT5TQvxVuoGeUYh4Rww4AAABAVj8BCPewulDrGPwAAAAASUVORK5CYII=" />
+  <title>QR Tube Resumen — Escáner QR de YouTube con Audio e IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f9;
+      color: #0f172a;
+    }
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    .pulse-ring {
+      animation: pulseRing 1.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.15); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+    .scan-line {
+      animation: scanMove 2.2s ease-in-out infinite;
+    }
+    @keyframes scanMove {
+      0%, 100% { top: 12%; }
+      50% { top: 84%; }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="qr-code" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base font-bold text-slate-900 truncate">QR Tube Resumen</h1>
+          <p class="text-xs text-slate-500 truncate">Escanea QR · Resume · Pregunta · Escucha</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-tab-scan" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-rose-600 text-white">
+          <i data-lucide="scan-line" class="w-3.5 h-3.5"></i>
+          <span>Escanear</span>
+        </button>
+        <button id="btn-tab-summary" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span>Resumen</span>
+        </button>
+        <button id="btn-tab-settings" type="button" aria-label="Configuración" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 w-[90%] max-w-sm"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-5">
+
+    <!-- VIEW 1: SCANNER -->
+    <section id="view-scan" class="space-y-4">
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Escanear código QR de YouTube</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Usa la cámara de tu Android, sube una foto del QR o pega el enlace directamente.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+            Automático
+          </span>
+        </div>
+
+        <!-- Camera Box (clean capture area, no buttons inside) -->
+        <div class="relative rounded-2xl overflow-hidden bg-slate-900 aspect-[4/3] sm:aspect-video max-h-80 flex items-center justify-center border border-slate-800">
+          <video id="qr-video" class="w-full h-full object-cover hidden transition-transform duration-150" playsinline muted></video>
+          <canvas id="qr-canvas" class="hidden"></canvas>
+
+          <!-- Idle Overlay -->
+          <div id="camera-idle" class="text-center p-6 space-y-2.5">
+            <div class="w-12 h-12 rounded-2xl bg-slate-800 text-rose-400 flex items-center justify-center mx-auto">
+              <i data-lucide="camera" class="w-6 h-6"></i>
+            </div>
+            <p class="text-xs text-slate-300 max-w-xs mx-auto">
+              Iniciando cámara automáticamente...
+            </p>
+          </div>
+
+          <!-- Active Camera Frame -->
+          <div id="camera-overlay" class="hidden absolute inset-0 pointer-events-none flex items-center justify-center">
+            <div class="w-52 h-52 sm:w-56 sm:h-56 border-2 border-white/85 rounded-2xl relative shadow-[0_0_0_9999px_rgba(0,0,0,0.42)]">
+              <div class="scan-line absolute left-2 right-2 h-0.5 bg-rose-500 shadow-[0_0_8px_#f43f5e]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zoom Control (outside capture area, camera auto-starts) -->
+        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+          <span class="text-xs font-semibold text-slate-600 shrink-0 flex items-center gap-1.5">
+            <i data-lucide="zoom-in" class="w-4 h-4 text-rose-600"></i>
+            <span>Zoom</span>
+          </span>
+          <input id="input-camera-zoom" type="range" min="1" max="4" step="0.2" value="2" aria-label="Zoom de cámara" class="flex-1 accent-rose-600 cursor-pointer" />
+          <span id="label-camera-zoom" class="text-xs font-semibold text-slate-700 w-9 text-right">2.0x</span>
+        </div>
+
+        <!-- Alternative Inputs: Upload Image -->
+        <div>
+          <label class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 cursor-pointer transition text-xs font-semibold text-slate-700">
+            <i data-lucide="image-plus" class="w-4 h-4 text-rose-600"></i>
+            <span>Subir foto con código QR</span>
+            <input id="input-qr-file" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+
+        <!-- Manual URL Form -->
+        <form id="form-manual-url" class="flex gap-2">
+          <input id="input-manual-url" type="url" placeholder="O pega un enlace de YouTube (https://youtu.be/...)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition shrink-0">
+            Resumir
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SUMMARY + AUDIO + Q&A -->
+    <section id="view-summary" class="hidden space-y-4">
+      <div id="summary-empty-state" class="glass-card rounded-2xl p-6 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+          <i data-lucide="qr-code" class="w-6 h-6"></i>
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-sm font-bold text-slate-900">Ningún video escaneado todavía</h2>
+          <p class="text-xs text-slate-500 max-w-xs mx-auto">Escanea un código QR de YouTube con la cámara o pega un enlace para ver aquí su resumen y escucharlo en audio.</p>
+        </div>
+        <button id="btn-empty-go-scan" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">
+          <i data-lucide="scan-line" class="w-4 h-4"></i>
+          <span>Ir al escáner</span>
+        </button>
+      </div>
+
+      <div id="summary-loaded-content" class="hidden space-y-4">
+      <!-- Video Header Card -->
+      <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row gap-4 items-start">
+        <div class="relative w-full sm:w-44 aspect-video rounded-xl overflow-hidden bg-gradient-to-br from-slate-800 to-rose-900 shrink-0 flex items-center justify-center">
+          <div id="video-thumb-fallback" class="flex flex-col items-center justify-center text-white/90 gap-1">
+            <i data-lucide="play-circle" class="w-8 h-8 text-rose-400"></i>
+            <span class="text-[10px] font-medium tracking-wide uppercase text-white/70">YouTube</span>
+          </div>
+          <img id="video-thumb" src="" alt="Miniatura del video" class="absolute inset-0 w-full h-full object-cover" />
+          <span id="video-duration-badge" class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 text-white text-[10px] font-semibold z-10"></span>
+        </div>
+        <div class="flex-1 min-w-0 space-y-1.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="video-source-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">YouTube</span>
+            <span id="video-channel" class="text-xs font-medium text-slate-600 truncate"></span>
+          </div>
+          <h2 id="video-title" class="text-sm sm:text-base font-bold text-slate-900 leading-snug"></h2>
+          <div class="flex items-center gap-3 pt-1 flex-wrap">
+            <a id="video-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700">
+              <span>Abrir en YouTube</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+            <button id="btn-quick-scan" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-slate-900">
+              <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+              <span>Escanear otro QR</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Indicator (shown while generating summary) -->
+      <div id="summary-loading-box" class="hidden glass-card rounded-2xl p-6 text-center space-y-3">
+        <div class="w-10 h-10 rounded-full border-3 border-rose-200 border-t-rose-600 animate-spin mx-auto" style="border-width: 3px;"></div>
+        <div class="space-y-1">
+          <p class="text-sm font-semibold text-slate-900">Generando resumen del video...</p>
+          <p class="text-xs text-slate-500">Analizando contenido con Gemini</p>
+        </div>
+      </div>
+
+      <!-- Optional Transcript Paste Box (shown when scanning an unknown video without Gemini key or oEmbed-only) -->
+      <div id="custom-transcript-box" class="hidden glass-card rounded-2xl p-4 border-amber-200 bg-amber-50/50 space-y-2.5">
+        <div class="flex items-start gap-2.5">
+          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <div class="text-xs text-slate-700 space-y-1">
+            <p class="font-semibold text-slate-900">Falta clave de IA para resumir automáticamente</p>
+            <p>Para resumir cualquier video de YouTube al instante sin pegar nada, añade tu clave gratuita de <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-rose-700">Google AI Studio (Gemini)</a> en Configuración. O pega abajo la transcripción manualmente:</p>
+          </div>
+        </div>
+        <textarea id="input-custom-transcript" rows="3" placeholder="Pega aquí la transcripción o puntos clave del video..." class="w-full p-3 rounded-xl border border-amber-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+        <div class="flex justify-end">
+          <button id="btn-generate-from-text" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">
+            Generar resumen
+          </button>
+        </div>
+      </div>
+
+      <div id="summary-ready-content" class="space-y-4">
+      <!-- Audio Player Bar -->
+      <div class="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-slate-900 to-slate-800 text-white border-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="btn-audio-toggle" type="button" class="relative w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center transition shrink-0 shadow">
+            <span id="audio-pulse" class="hidden absolute inset-0 rounded-full bg-rose-500 pulse-ring"></span>
+            <i id="icon-audio-play" data-lucide="play" class="w-4 h-4 ml-0.5 relative z-10"></i>
+          </button>
+          <div class="min-w-0">
+            <p class="text-xs font-semibold truncate" id="audio-status-label">Escuchar resumen en audio</p>
+            <p class="text-[11px] text-slate-300 truncate" id="audio-sub-label">Voz en español · Listo para reproducir</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <select id="select-speech-rate" aria-label="Velocidad de audio" class="px-2.5 py-1.5 rounded-lg bg-slate-700 text-white text-xs font-medium border border-slate-600 focus:outline-none">
+            <option value="0.85">0.85x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="1.75">1.75x</option>
+          </select>
+          <button id="btn-audio-stop" type="button" aria-label="Detener audio" class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition">
+            <i data-lucide="square" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Card + Quick Modifiers -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="align-left" class="w-4 h-4 text-rose-600"></i>
+            <span>Resumen del video</span>
+          </h3>
+          <button id="btn-copy-summary" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copiar</span>
+          </button>
+        </div>
+
+        <!-- Quick Edit Chips -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button type="button" data-style="concise" class="chip-style shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition bg-rose-600 text-white">
+            Equilibrado
+          </button>
+          <button type="button" data-style="short" class="chip-style shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Ultra corto
+          </button>
+          <button type="button" data-style="bullets" class="chip-style shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            En puntos clave
+          </button>
+          <button type="button" data-style="details" class="chip-style shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Precios y trámites
+          </button>
+        </div>
+
+        <!-- Persistent Error Box (selectable & copyable) -->
+        <div id="gemini-error-box" class="hidden rounded-xl border border-rose-200 bg-rose-50 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-rose-800">Detalle del error de Gemini</span>
+            <button id="btn-copy-error" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-[11px] font-semibold text-rose-700 hover:bg-rose-100 transition">
+              Copiar error
+            </button>
+          </div>
+          <pre id="gemini-error-text" class="text-[11px] text-rose-900 whitespace-pre-wrap break-words select-all font-mono"></pre>
+        </div>
+
+        <!-- Summary Content -->
+        <div id="summary-content" class="text-sm text-slate-700 leading-relaxed space-y-2"></div>
+      </div>
+
+      <!-- Interactive Q&A & Summary Refinement Chat -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="message-square" class="w-4 h-4 text-rose-600"></i>
+            <span>Preguntar o pedir cambios al resumen</span>
+          </h3>
+        </div>
+
+        <!-- Suggested Prompts -->
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="btn-suggest px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-medium text-slate-700 transition">
+            ¿Cuánto costó y cuánto cuesta uno nuevo?
+          </button>
+          <button type="button" class="btn-suggest px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-medium text-slate-700 transition">
+            ¿Qué documentos piden a extranjeros?
+          </button>
+          <button type="button" class="btn-suggest px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-medium text-slate-700 transition">
+            Haz el resumen más corto en 3 líneas
+          </button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chat-messages" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+
+        <!-- Chat Input -->
+        <form id="form-chat" class="flex gap-2 pt-1">
+          <input id="input-chat" type="text" placeholder="Ej: ¿Cuánto tarda la reforma? o 'Resume en tono formal'" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
+            <span>Enviar</span>
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          </button>
+        </form>
+      </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SETTINGS -->
+    <section id="view-settings" class="hidden space-y-4">
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Configuración de IA y Voz</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Personaliza el motor de resúmenes y la voz en español.</p>
+        </div>
+
+        <div class="space-y-2">
+          <label for="input-api-key" class="block text-xs font-semibold text-slate-700">Clave API principal de Gemini</label>
+          <input id="input-api-key" type="password" placeholder="AIza..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          <p class="text-[11px] text-slate-500">
+            Se guarda solo en tu navegador. Usa Gemini 3.5 Flash-Lite optimizado a bajo consumo (0.1 FPS) para videos largos.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <label for="input-api-key-backup" class="block text-xs font-semibold text-slate-700">Segunda clave API de respaldo (opcional)</label>
+          <input id="input-api-key-backup" type="password" placeholder="AIza... (de otro proyecto de Google AI Studio)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          <p class="text-[11px] text-slate-500">
+            Si la clave principal se queda sin cuota (error 429), la app reintenta automáticamente con esta segunda clave.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <label for="select-voice" class="block text-xs font-semibold text-slate-700">Voz de lectura (Web Speech API)</label>
+          <select id="select-voice" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+            <option value="">Automática (Español del sistema)</option>
+          </select>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3">
+          <button id="btn-clear-key" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+            Borrar clave
+          </button>
+          <button id="btn-save-settings" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+            Guardar cambios
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2 text-xs text-slate-600">
+        <h3 class="font-bold text-slate-900">¿Cómo instalar en Android?</h3>
+        <p>Abre esta app en Chrome en tu teléfono Android, toca el menú <strong>⋮</strong> y selecciona <strong>"Agregar a la pantalla principal"</strong> para usarla como aplicación de acceso directo con cámara y audio.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // Grounded data for the user's scanned video (m3bfBSAeH7w)
+      const DEMO_VIDEO = {
+        videoId: 'm3bfBSAeH7w',
+        url: 'https://www.youtube.com/watch?v=m3bfBSAeH7w',
+        title: 'MI PAPÁ COMPRÓ UN DEPARTAMENTO EN PARAGUAY 🇵🇾🏠',
+        channel: 'La Familia Alexi',
+        duration: '20:09',
+        thumbnail: 'https://i.ytimg.com/vi/m3bfBSAeH7w/hqdefault.jpg',
+        isDemo: true,
+        transcriptContext: [
+          'Ubicación: Encarnación, Paraguay, zona tranquila a unos 5 minutos del centro.',
+          'Clima: Llegan bajo lluvia intensa; comentan que en el centro de Encarnación no vieron inundaciones a diferencia de Asunción.',
+          'Inmueble: Monoambiente en planta baja / primer nivel (elegido porque el edificio no tiene ascensor).',
+          'Reforma: El papá de Naomi es constructor y lleva 2 días trabajando. Rehace el baño completo (ducha separada del inodoro, lavabo nuevo, grifería nueva y cableado empotrado en la pared), cambia puertas y ventanas antiguas (30-40 años) por cristal.',
+          'Tiempo estimado de obra: 2 a 3 semanas, dependiendo de la entrega de ventanas. Respeta el descanso de los vecinos de 12:00 a 14:00 haciendo solo limpieza sin ruido.',
+          'Cómo lo encontró y precios: Lo vio en Facebook; ya había alquilado en ese edificio en enero. Un piso nuevo en la zona ronda los 80.000 €, mientras que un monoambiente sin reformar cuesta entre 20.000 y 25.000 € (menciona también referencias de 35-40 millones).',
+          'Trámites legales: En Paraguay los extranjeros pueden comprar propiedades solo con el pasaporte ante escribano (notario), verificando los papeles, adelantando una parte y pagando el resto al salir a su nombre.',
+          'Cierre: Mostrarán el departamento terminado en un próximo video y siguen buscando terrenos o negocios en Sudamérica.'
+        ].join('\n'),
+        summaries: {
+          concise:
+            'Josua y Naomi visitan en Encarnación, Paraguay, el monoambiente en planta baja que acaba de comprar el papá de Naomi (constructor de oficio), a unos 5 minutos del centro.\n\n' +
+            '• Reforma en marcha: Ya lleva dos días renovando el lugar por su cuenta. Planea rehacer el baño completo, empotrar cables, cambiar puertas y reemplazar ventanas antiguas por cristal en unas 2 a 3 semanas.\n' +
+            '• Precios y hallazgo: Lo encontró en Facebook en un edificio que ya conocía. Un piso nuevo en esa zona ronda los 80.000 €, mientras que uno sin reformar cuesta entre 20.000 y 25.000 €.\n' +
+            '• Trámites: Explica que los extranjeros pueden comprar solo con pasaporte ante escribano (notario), verificando los documentos antes de completar el pago.',
+          short:
+            'El papá de Naomi compró un monoambiente económico en planta baja en Encarnación, Paraguay (unos 20.000–25.000 € sin reformar frente a 80.000 € nuevo). Como es constructor, lo está renovando por completo en 2 a 3 semanas y explica que los extranjeros pueden comprar solo con pasaporte ante escribano.',
+          bullets:
+            '• Ubicación: Encarnación, Paraguay, a 5 minutos del centro (zona tranquila).\n' +
+            '• Tipo: Monoambiente en planta baja (sin necesidad de ascensor).\n' +
+            '• Obra: Baño nuevo completo, cableado empotrado, puertas y ventanas de cristal nuevas en 2–3 semanas.\n' +
+            '• Convivencia: Pausa ruidos de 12:00 a 14:00 para respetar el descanso vecinal.\n' +
+            '• Precio: ~20.000–25.000 € sin reformar (frente a ~80.000 € nuevo).\n' +
+            '• Requisitos: Compra habilitada para extranjeros solo con pasaporte ante escribano.',
+          details:
+            'Precios mencionados en el video:\n' +
+            '• Piso nuevo en la zona: alrededor de 80.000 €.\n' +
+            '• Monoambiente sin reformar: entre 20.000 y 25.000 € (también menciona referencias de 35 a 40 millones).\n\n' +
+            'Proceso de compra para extranjeros en Paraguay:\n' +
+            '• Se puede comprar únicamente con el pasaporte.\n' +
+            '• El comprador y el propietario acuden a un escribano (notario) para verificar que todos los papeles estén en regla.\n' +
+            '• Se adelanta una parte del pago y se abona el resto cuando la propiedad queda a nombre del comprador.'
+        }
+      };
+
+      const state = {
+        activeTab: 'scan',
+        video: null,
+        summaryStyle: 'concise',
+        summaryText: '',
+        chatMessages: [],
+        isLoadingSummary: false,
+        apiKey: '',
+        apiKeyBackup: '',
+        speechRate: 1,
+        selectedVoiceURI: '',
+        isSpeaking: false,
+        isPaused: false,
+        cameraStream: null,
+        cameraZoom: 2,
+        hardwareZoomSupported: false,
+        scanRaf: null
+      };
+
+      try {
+        state.apiKey = localStorage.getItem('qrtube_gemini_key') || '';
+        state.apiKeyBackup = localStorage.getItem('qrtube_gemini_key_backup') || '';
+        state.selectedVoiceURI = localStorage.getItem('qrtube_voice_uri') || '';
+        const savedRate = parseFloat(localStorage.getItem('qrtube_speech_rate'));
+        if (!isNaN(savedRate) && savedRate > 0) state.speechRate = savedRate;
+        const savedStyle = localStorage.getItem('qrtube_summary_style');
+        if (savedStyle && ['concise', 'short', 'bullets', 'details'].includes(savedStyle)) {
+          state.summaryStyle = savedStyle;
+        }
+      } catch (e) {}
+
+      // DOM elements
+      const viewScan = document.getElementById('view-scan');
+      const viewSummary = document.getElementById('view-summary');
+      const viewSettings = document.getElementById('view-settings');
+      const btnTabScan = document.getElementById('btn-tab-scan');
+      const btnTabSummary = document.getElementById('btn-tab-summary');
+      const btnTabSettings = document.getElementById('btn-tab-settings');
+
+      const qrVideo = document.getElementById('qr-video');
+      const qrCanvas = document.getElementById('qr-canvas');
+      const cameraIdle = document.getElementById('camera-idle');
+      const cameraOverlay = document.getElementById('camera-overlay');
+      const inputCameraZoom = document.getElementById('input-camera-zoom');
+      const labelCameraZoom = document.getElementById('label-camera-zoom');
+      const geminiErrorBox = document.getElementById('gemini-error-box');
+      const geminiErrorText = document.getElementById('gemini-error-text');
+      const btnCopyError = document.getElementById('btn-copy-error');
+      const inputQrFile = document.getElementById('input-qr-file');
+      const summaryEmptyState = document.getElementById('summary-empty-state');
+      const summaryLoadedContent = document.getElementById('summary-loaded-content');
+      const summaryLoadingBox = document.getElementById('summary-loading-box');
+      const summaryReadyContent = document.getElementById('summary-ready-content');
+      const btnEmptyGoScan = document.getElementById('btn-empty-go-scan');
+      const formManualUrl = document.getElementById('form-manual-url');
+      const inputManualUrl = document.getElementById('input-manual-url');
+
+      const videoThumb = document.getElementById('video-thumb');
+      const videoDurationBadge = document.getElementById('video-duration-badge');
+      const videoSourceBadge = document.getElementById('video-source-badge');
+      const videoChannel = document.getElementById('video-channel');
+      const videoTitle = document.getElementById('video-title');
+      const videoLink = document.getElementById('video-link');
+      const btnQuickScan = document.getElementById('btn-quick-scan');
+
+      const customTranscriptBox = document.getElementById('custom-transcript-box');
+      const inputCustomTranscript = document.getElementById('input-custom-transcript');
+      const btnGenerateFromText = document.getElementById('btn-generate-from-text');
+
+      const btnAudioToggle = document.getElementById('btn-audio-toggle');
+      const btnAudioStop = document.getElementById('btn-audio-stop');
+      const selectSpeechRate = document.getElementById('select-speech-rate');
+      const audioPulse = document.getElementById('audio-pulse');
+      const audioStatusLabel = document.getElementById('audio-status-label');
+      const audioSubLabel = document.getElementById('audio-sub-label');
+
+      const summaryContent = document.getElementById('summary-content');
+      const btnCopySummary = document.getElementById('btn-copy-summary');
+      const chatMessagesEl = document.getElementById('chat-messages');
+      const formChat = document.getElementById('form-chat');
+      const inputChat = document.getElementById('input-chat');
+
+      const inputApiKey = document.getElementById('input-api-key');
+      const inputApiKeyBackup = document.getElementById('input-api-key-backup');
+      const selectVoice = document.getElementById('select-voice');
+      const btnSaveSettings = document.getElementById('btn-save-settings');
+      const btnClearKey = document.getElementById('btn-clear-key');
+
+      function showToast(msg, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const colors =
+          type === 'error'
+            ? 'bg-rose-600 text-white'
+            : type === 'success'
+            ? 'bg-emerald-600 text-white'
+            : 'bg-slate-900 text-white';
+        el.className = `px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg text-center transition-opacity ${colors}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 250);
+        }, 2800);
+      }
+
+      function setTab(tab) {
+        state.activeTab = tab;
+        if (tab !== 'scan') stopCamera();
+        else startCamera();
+
+        viewScan.classList.toggle('hidden', tab !== 'scan');
+        viewSummary.classList.toggle('hidden', tab !== 'summary');
+        viewSettings.classList.toggle('hidden', tab !== 'settings');
+
+        btnTabScan.className =
+          tab === 'scan'
+            ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-rose-600 text-white'
+            : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200';
+
+        btnTabSummary.className =
+          tab === 'summary'
+            ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-rose-600 text-white'
+            : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200';
+
+        btnTabSettings.className =
+          tab === 'settings'
+            ? 'p-2 rounded-lg text-rose-600 bg-rose-50 transition'
+            : 'p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition';
+      }
+
+      function extractYouTubeId(raw) {
+        if (!raw) return null;
+        try {
+          const text = raw.trim();
+          const patterns = [
+            /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+            /[?&]v=([a-zA-Z0-9_-]{11})/,
+            /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
+            /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/
+          ];
+          for (const p of patterns) {
+            const m = text.match(p);
+            if (m && m[1]) return m[1];
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      async function handleDetectedUrl(rawText) {
+        const videoId = extractYouTubeId(rawText);
+        if (!videoId) {
+          showToast('El código no contiene un enlace válido de YouTube.', 'error');
+          return;
+        }
+        stopCamera();
+        stopAudio();
+
+        if (videoId === DEMO_VIDEO.videoId) {
+          state.video = { ...DEMO_VIDEO };
+          state.summaryStyle = 'concise';
+          state.summaryText = DEMO_VIDEO.summaries.concise;
+          state.chatMessages = [
+            {
+              role: 'assistant',
+              text: 'Video detectado: "' + DEMO_VIDEO.title + '". Ya tienes el resumen listo para leer, modificar o escuchar en audio.'
+            }
+          ];
+          customTranscriptBox.classList.add('hidden');
+          renderAll();
+          setTab('scan');
+          showToast('QR de YouTube detectado', 'success');
+          return;
+        }
+
+        const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+        state.video = {
+          videoId,
+          url: watchUrl,
+          title: `Video de YouTube (${videoId})`,
+          channel: 'Cargando canal...',
+          duration: '',
+          thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+          isDemo: false,
+          transcriptContext: ''
+        };
+        const hasKey = Boolean((state.apiKey && state.apiKey.trim()) || (state.apiKeyBackup && state.apiKeyBackup.trim()));
+        state.isLoadingSummary = hasKey;
+        state.summaryText = '';
+        state.chatMessages = [];
+        customTranscriptBox.classList.toggle('hidden', hasKey);
+        renderAll();
+        setTab('summary');
+
+        try {
+          const resp = await fetch(
+            `https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl)}&format=json`
+          );
+          if (resp.ok) {
+            const data = await resp.json();
+            state.video.title = data.title || state.video.title;
+            state.video.channel = data.author_name || 'YouTube';
+            if (data.thumbnail_url) state.video.thumbnail = data.thumbnail_url;
+            renderVideoHeader();
+          }
+        } catch (e) {
+          state.video.channel = 'YouTube';
+          renderVideoHeader();
+        }
+
+        if (hasKey) {
+          const styleInstructions = {
+            concise: 'conciso y equilibrado con los puntos clave',
+            short: 'ultra corto en un máximo de 3 líneas directas',
+            bullets: 'en una lista de puntos clave breves',
+            details: 'enfocado en cifras, precios, pasos y datos concretos'
+          };
+          const styleDesc = styleInstructions[state.summaryStyle] || styleInstructions.concise;
+          const aiSummary = await callGemini(
+            `Resume este video de YouTube en español de forma ${styleDesc}. Empieza directamente con la información del contenido, sin frases introductorias como "Aquí tienes", "Claro" o "Este es el resumen".`,
+            watchUrl
+          );
+          state.isLoadingSummary = false;
+          if (aiSummary) {
+            const cleaned = stripSummaryPreamble(aiSummary);
+            state.summaryText = cleaned;
+            state.video.transcriptContext = cleaned;
+            state.chatMessages = [
+              {
+                role: 'assistant',
+                text: 'Puedes pedirme cambios al formato o hacer cualquier pregunta sobre el video.'
+              }
+            ];
+            renderAll();
+            startAudioFromStart();
+          } else {
+            state.summaryText = 'No se pudo analizar el video automáticamente (' + (lastGeminiError || 'error desconocido') + ').';
+            customTranscriptBox.classList.remove('hidden');
+            renderAll();
+          }
+        }
+      }
+
+      // Camera QR scanning with hardware/digital zoom
+      async function applyCameraZoom(zoomVal) {
+        state.cameraZoom = zoomVal;
+        labelCameraZoom.textContent = zoomVal.toFixed(1) + 'x';
+        if (state.cameraStream) {
+          const track = state.cameraStream.getVideoTracks()[0];
+          if (track && state.hardwareZoomSupported) {
+            try {
+              const caps = track.getCapabilities();
+              const clamped = Math.min(caps.zoom.max, Math.max(caps.zoom.min, zoomVal));
+              await track.applyConstraints({ advanced: [{ zoom: clamped }] });
+              qrVideo.style.transform = 'scale(1)';
+              return;
+            } catch (e) {}
+          }
+        }
+        qrVideo.style.transform = `scale(${zoomVal})`;
+      }
+
+
+
+      async function startCamera() {
+        if (state.cameraStream) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('Tu navegador no permite acceso a la cámara. Usa "Subir foto".', 'error');
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: 'environment' },
+              width: { ideal: 1280 },
+              height: { ideal: 720 }
+            }
+          });
+          state.cameraStream = stream;
+          state.hardwareZoomSupported = false;
+          const track = stream.getVideoTracks()[0];
+          if (track && typeof track.getCapabilities === 'function') {
+            const caps = track.getCapabilities();
+            if (caps && caps.zoom) {
+              state.hardwareZoomSupported = true;
+            }
+          }
+          qrVideo.srcObject = stream;
+          await qrVideo.play();
+          qrVideo.classList.remove('hidden');
+          cameraIdle.classList.add('hidden');
+          cameraOverlay.classList.remove('hidden');
+          await applyCameraZoom(state.cameraZoom);
+          scanFrameLoop();
+        } catch (err) {
+          showToast('No se pudo abrir la cámara (' + (err.name || 'permiso') + ').', 'error');
+        }
+      }
+
+      function stopCamera() {
+        if (state.scanRaf) {
+          cancelAnimationFrame(state.scanRaf);
+          state.scanRaf = null;
+        }
+        if (state.cameraStream) {
+          state.cameraStream.getTracks().forEach((t) => t.stop());
+          state.cameraStream = null;
+        }
+        qrVideo.srcObject = null;
+        qrVideo.style.transform = 'scale(1)';
+        qrVideo.classList.add('hidden');
+        cameraOverlay.classList.add('hidden');
+        cameraIdle.classList.remove('hidden');
+      }
+
+      function scanFrameLoop() {
+        if (!state.cameraStream) return;
+        if (qrVideo.readyState === qrVideo.HAVE_ENOUGH_DATA && typeof window.jsQR === 'function') {
+          const vw = qrVideo.videoWidth;
+          const vh = qrVideo.videoHeight;
+          const digitalZoom = state.hardwareZoomSupported ? 1 : state.cameraZoom;
+          const sw = Math.floor(vw / digitalZoom);
+          const sh = Math.floor(vh / digitalZoom);
+          const sx = Math.floor((vw - sw) / 2);
+          const sy = Math.floor((vh - sh) / 2);
+          const scale = Math.min(1, 640 / Math.max(1, sw));
+          const dw = Math.max(1, Math.round(sw * scale));
+          const dh = Math.max(1, Math.round(sh * scale));
+          qrCanvas.width = dw;
+          qrCanvas.height = dh;
+          const ctx = qrCanvas.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(qrVideo, sx, sy, sw, sh, 0, 0, dw, dh);
+          const imageData = ctx.getImageData(0, 0, dw, dh);
+          const code = window.jsQR(imageData.data, imageData.width, imageData.height, {
+            inversionAttempts: 'dontInvert'
+          });
+          if (code && code.data) {
+            handleDetectedUrl(code.data);
+            return;
+          }
+        }
+        state.scanRaf = requestAnimationFrame(scanFrameLoop);
+      }
+
+      function decodeQrFromFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            qrCanvas.width = img.width;
+            qrCanvas.height = img.height;
+            const ctx = qrCanvas.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            const imageData = ctx.getImageData(0, 0, img.width, img.height);
+            if (typeof window.jsQR !== 'function') {
+              showToast('Librería QR aún cargando, intenta de nuevo.', 'error');
+              return;
+            }
+            const code = window.jsQR(imageData.data, imageData.width, imageData.height, {
+              inversionAttempts: 'attemptBoth'
+            });
+            if (code && code.data) {
+              handleDetectedUrl(code.data);
+            } else {
+              showToast('No se detectó ningún código QR en la imagen.', 'error');
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Summary & Q&A Logic (Local grounded + Optional Gemini API)
+      let lastGeminiError = '';
+      async function requestGeminiWithKey(key, promptText, youtubeUrl = null) {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`;
+        const parts = [{ text: promptText }];
+        if (youtubeUrl) {
+          parts.push({
+            file_data: { file_uri: youtubeUrl },
+            video_metadata: { fps: 0.1 }
+          });
+        }
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts }]
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const msg = data?.error?.message || ('HTTP ' + res.status);
+          const err = new Error(msg);
+          err.status = res.status;
+          throw err;
+        }
+        const out = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!out) throw new Error('Gemini no devolvió texto para este video.');
+        return out;
+      }
+
+      async function callGemini(promptText, youtubeUrl = null) {
+        const keys = [state.apiKey.trim(), state.apiKeyBackup.trim()].filter(Boolean);
+        lastGeminiError = '';
+        geminiErrorBox.classList.add('hidden');
+        geminiErrorText.textContent = '';
+        if (!keys.length) return null;
+
+        for (let i = 0; i < keys.length; i++) {
+          try {
+            const result = await requestGeminiWithKey(keys[i], promptText, youtubeUrl);
+            if (i > 0) showToast('Usando clave de respaldo', 'info');
+            return result;
+          } catch (e) {
+            lastGeminiError = e.message || 'Error de red';
+            const canRetryBackup = i < keys.length - 1;
+            if (!canRetryBackup) {
+              geminiErrorText.textContent = lastGeminiError;
+              geminiErrorBox.classList.remove('hidden');
+              return null;
+            }
+          }
+        }
+        return null;
+      }
+
+      function summarizeCustomLocal(text, style) {
+        const clean = text.replace(/\s+/g, ' ').trim();
+        const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+        if (style === 'short') {
+          return sentences.slice(0, 2).join(' ') || clean.slice(0, 240);
+        }
+        if (style === 'bullets') {
+          return sentences
+            .slice(0, 5)
+            .map((s) => '• ' + s)
+            .join('\n');
+        }
+        return sentences.slice(0, 6).join(' ') || clean;
+      }
+
+      function updateStyleChipsUI() {
+        document.querySelectorAll('.chip-style').forEach((btn) => {
+          const active = btn.dataset.style === state.summaryStyle;
+          btn.className = active
+            ? 'chip-style shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition bg-rose-600 text-white'
+            : 'chip-style shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+      }
+
+      async function applySummaryStyle(style) {
+        state.summaryStyle = style;
+        try {
+          localStorage.setItem('qrtube_summary_style', style);
+        } catch (e) {}
+        updateStyleChipsUI();
+
+        if (!state.video) return;
+        if ((state.apiKey || state.apiKeyBackup) && !state.video.isDemo) {
+          const styleNames = {
+            concise: 'conciso y equilibrado en español',
+            short: 'ultra corto en máximo 3 líneas en español',
+            bullets: 'en viñetas claras en español',
+            details: 'enfocado en cifras, precios, pasos y datos clave en español'
+          };
+          const noIntro = 'Empieza directamente con la información, sin frases introductorias como "Aquí tienes", "Claro" o "Este es el resumen".';
+          const ai = state.video.transcriptContext
+            ? await callGemini(
+                `Reescribe este contenido de forma ${styleNames[style] || 'concisa'}. ${noIntro}\n\n${state.video.transcriptContext}`
+              )
+            : await callGemini(
+                `Resume este video de YouTube de forma ${styleNames[style] || 'concisa'}. ${noIntro}`,
+                state.video.url
+              );
+          if (ai) {
+            state.summaryText = stripSummaryPreamble(ai);
+            renderSummary();
+            return;
+          }
+        }
+        if (state.video.transcriptContext) {
+          state.summaryText = summarizeCustomLocal(state.video.transcriptContext, style);
+          renderSummary();
+        }
+      }
+
+      function answerDemoLocally(question) {
+        const q = question.toLowerCase();
+        // Check if user wants to edit the summary
+        if (
+          q.includes('corto') ||
+          q.includes('breve') ||
+          q.includes('líneas') ||
+          q.includes('lineas') ||
+          q.includes('resume')
+        ) {
+          applySummaryStyle('short');
+          return {
+            updatedSummary: true,
+            reply: 'Actualicé el resumen a una versión más corta de pocas líneas.'
+          };
+        }
+        if (q.includes('viñeta') || q.includes('punto') || q.includes('lista')) {
+          applySummaryStyle('bullets');
+          return {
+            updatedSummary: true,
+            reply: 'Cambié el resumen a formato de puntos clave.'
+          };
+        }
+        if (q.includes('precio') || q.includes('cuesta') || q.includes('costó') || q.includes('costo') || q.includes('euro')) {
+          return {
+            updatedSummary: false,
+            reply:
+              'Según el video, un piso nuevo en esa zona de Encarnación ronda los 80.000 €, mientras que un monoambiente sin reformar como este cuesta entre 20.000 y 25.000 € (también menciona referencias de 35 a 40 millones).'
+          };
+        }
+        if (q.includes('documento') || q.includes('extranjero') || q.includes('pasaporte') || q.includes('trámite') || q.includes('tramite') || q.includes('notario') || q.includes('escribano')) {
+          return {
+            updatedSummary: false,
+            reply:
+              'Explican que en Paraguay los extranjeros pueden comprar propiedades solo con el pasaporte. Van con el propietario ante un escribano (notario) para verificar los papeles, adelantan una parte y pagan el resto al salir a su nombre.'
+          };
+        }
+        if (q.includes('reforma') || q.includes('tarda') || q.includes('tiempo') || q.includes('semana') || q.includes('baño') || q.includes('ventana')) {
+          return {
+            updatedSummary: false,
+            reply:
+              'El papá de Naomi (constructor) estima terminar la reforma en 2 a 3 semanas, según la entrega de las ventanas nuevas. Va a rehacer el baño completo, empotrar cables eléctricos, cambiar puertas y poner ventanas de cristal, respetando el descanso de los vecinos de 12:00 a 14:00.'
+          };
+        }
+        if (q.includes('dónde') || q.includes('donde') || q.includes('ubicación') || q.includes('ubicacion') || q.includes('centro') || q.includes('lluvia') || q.includes('inunda')) {
+          return {
+            updatedSummary: false,
+            reply:
+              'El departamento está en Encarnación, Paraguay, en una zona tranquila a unos 5 minutos del centro. Aunque grabaron bajo mucha lluvia, comentan que en las calles céntricas no vieron inundaciones.'
+          };
+        }
+        return {
+          updatedSummary: false,
+          reply:
+            'El video trata sobre la compra y reforma de un monoambiente en planta baja en Encarnación, Paraguay (~20.000–25.000 € sin reformar), realizado por el papá de Naomi en 2–3 semanas, y explica cómo los extranjeros pueden comprar con pasaporte ante escribano.'
+        };
+      }
+
+      async function handleChatSubmit(text) {
+        const query = text.trim();
+        if (!query) return;
+        state.chatMessages.push({ role: 'user', text: query });
+        renderChat();
+
+        if (state.apiKey) {
+          const isEdit = /cambia|haz|resume|reescribe|traduce|tono|formato|corto|viñeta/i.test(query);
+          const useUrl = !state.video.transcriptContext && !state.video.isDemo;
+          const prompt = isEdit
+            ? `Eres un asistente de resúmenes de video. ${state.video.transcriptContext ? 'Contenido base:\n' + state.video.transcriptContext + '\n\n' : ''}Resumen actual:\n${state.summaryText}\n\nEl usuario pide modificar el resumen: "${query}". Devuelve únicamente el nuevo resumen actualizado en español, empezando directo con el contenido sin frases introductorias.`
+            : `Responde de forma clara y concisa en español sobre el video "${state.video.title}". ${state.video.transcriptContext ? 'Información del video:\n' + state.video.transcriptContext + '\n\n' : ''}Pregunta del usuario: ${query}`;
+
+          const aiResp = await callGemini(prompt, useUrl ? state.video.url : null);
+          if (aiResp) {
+            if (isEdit) {
+              state.summaryText = aiResp;
+              renderSummary();
+              state.chatMessages.push({
+                role: 'assistant',
+                text: 'He actualizado el resumen según tu indicación.'
+              });
+            } else {
+              state.chatMessages.push({ role: 'assistant', text: aiResp });
+            }
+            renderChat();
+            return;
+          }
+        }
+
+        if (state.video.isDemo) {
+          const res = answerDemoLocally(query);
+          state.chatMessages.push({ role: 'assistant', text: res.reply });
+          renderChat();
+        } else if (state.video.transcriptContext) {
+          state.chatMessages.push({
+            role: 'assistant',
+            text:
+              'Para respuestas libres sobre videos nuevos, añade tu clave gratuita de Gemini en Configuración; mientras tanto, puedes usar los botones de formato arriba para ajustar el resumen.'
+          });
+          renderChat();
+        } else {
+          state.chatMessages.push({
+            role: 'assistant',
+            text: 'Primero pega la transcripción o notas del video en el cuadro superior.'
+          });
+          renderChat();
+        }
+      }
+
+      // Audio (Web Speech API)
+      function populateVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const voices = window.speechSynthesis.getVoices();
+        const spanishVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('es'));
+        const list = spanishVoices.length ? spanishVoices : voices;
+        const current = state.selectedVoiceURI;
+        selectVoice.innerHTML = '<option value="">Automática (Español del sistema)</option>';
+        list.forEach((v) => {
+          const opt = document.createElement('option');
+          opt.value = v.voiceURI;
+          opt.textContent = `${v.name} (${v.lang})`;
+          if (v.voiceURI === current) opt.selected = true;
+          selectVoice.appendChild(opt);
+        });
+      }
+
+      function updateAudioUI() {
+        const icon = document.getElementById('icon-audio-play');
+        if (state.isSpeaking && !state.isPaused) {
+          audioPulse.classList.remove('hidden');
+          audioStatusLabel.textContent = 'Reproduciendo resumen...';
+          audioSubLabel.textContent = `Velocidad ${state.speechRate}x · Toca para pausar`;
+          icon.setAttribute('data-lucide', 'pause');
+        } else if (state.isPaused) {
+          audioPulse.classList.add('hidden');
+          audioStatusLabel.textContent = 'Audio en pausa';
+          audioSubLabel.textContent = 'Toca para continuar';
+          icon.setAttribute('data-lucide', 'play');
+        } else {
+          audioPulse.classList.add('hidden');
+          audioStatusLabel.textContent = 'Escuchar resumen en audio';
+          audioSubLabel.textContent = 'Voz en español · Listo para reproducir';
+          icon.setAttribute('data-lucide', 'play');
+        }
+        if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+      if (window.lucide) window.lucide.createIcons();
+      }
+
+      function stopAudio() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        state.isSpeaking = false;
+        state.isPaused = false;
+        updateAudioUI();
+      }
+
+      function startAudioFromStart() {
+        if (!('speechSynthesis' in window) || !state.summaryText) return;
+        stopAudio();
+        toggleAudio();
+      }
+
+      function toggleAudio() {
+        if (!('speechSynthesis' in window)) {
+          showToast('Tu navegador no soporta síntesis de voz.', 'error');
+          return;
+        }
+        if (state.isSpeaking && !state.isPaused) {
+          window.speechSynthesis.pause();
+          state.isPaused = true;
+          updateAudioUI();
+          return;
+        }
+        if (state.isSpeaking && state.isPaused) {
+          window.speechSynthesis.resume();
+          state.isPaused = false;
+          updateAudioUI();
+          return;
+        }
+
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(cleanTextForSpeech(state.summaryText));
+        utter.lang = 'es-ES';
+        utter.rate = state.speechRate;
+        if (state.selectedVoiceURI) {
+          const match = window.speechSynthesis
+            .getVoices()
+            .find((v) => v.voiceURI === state.selectedVoiceURI);
+          if (match) utter.voice = match;
+        }
+        utter.onend = () => {
+          state.isSpeaking = false;
+          state.isPaused = false;
+          updateAudioUI();
+        };
+        utter.onerror = () => {
+          state.isSpeaking = false;
+          state.isPaused = false;
+          updateAudioUI();
+        };
+        state.isSpeaking = true;
+        state.isPaused = false;
+        window.speechSynthesis.speak(utter);
+        updateAudioUI();
+      }
+
+      // Render helpers
+      videoThumb.addEventListener('error', () => {
+        videoThumb.classList.add('hidden');
+      });
+      videoThumb.addEventListener('load', () => {
+        videoThumb.classList.remove('hidden');
+      });
+
+      function renderVideoHeader() {
+        const hasVideo = Boolean(state.video);
+        summaryEmptyState.classList.toggle('hidden', hasVideo);
+        summaryLoadedContent.classList.toggle('hidden', !hasVideo);
+        if (!hasVideo) return;
+        const showReady = !state.isLoadingSummary && Boolean(state.summaryText);
+        summaryLoadingBox.classList.toggle('hidden', !state.isLoadingSummary);
+        summaryReadyContent.classList.toggle('hidden', !showReady);
+        videoThumb.classList.remove('hidden');
+        videoThumb.src = state.video.thumbnail;
+        videoDurationBadge.textContent = state.video.duration || 'YouTube';
+        videoDurationBadge.classList.toggle('hidden', !state.video.duration);
+        videoSourceBadge.textContent = state.video.isDemo ? 'QR Escaneado · Demo real' : 'QR Escaneado';
+        videoChannel.textContent = state.video.channel;
+        videoTitle.textContent = state.video.title;
+        videoLink.href = state.video.url;
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatInlineMarkdown(text) {
+        let s = escapeHtml(text);
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-rose-600 underline">$1</a>');
+        s = s.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-slate-900">$1</strong>');
+        s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        s = s.replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">$1</code>');
+        return s;
+      }
+
+      function markdownToHtml(md) {
+        if (!md) return '';
+        const lines = md.replace(/\r\n/g, '\n').split('\n');
+        let htmlOut = '';
+        let inList = false;
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) {
+            if (inList) { htmlOut += '</ul>'; inList = false; }
+            continue;
+          }
+          if (/^---+$/.test(line)) {
+            if (inList) { htmlOut += '</ul>'; inList = false; }
+            continue;
+          }
+          const headingMatch = line.match(/^#{1,6}\s+(.+)$/);
+          if (headingMatch) {
+            if (inList) { htmlOut += '</ul>'; inList = false; }
+            htmlOut += `<h4 class="font-bold text-slate-900 text-sm pt-1">${formatInlineMarkdown(headingMatch[1])}</h4>`;
+            continue;
+          }
+          const bulletMatch = line.match(/^[-*•+]\s+(.+)$/) || line.match(/^\d+\.\s+(.+)$/);
+          if (bulletMatch) {
+            if (!inList) { htmlOut += '<ul class="list-disc pl-5 space-y-1.5">'; inList = true; }
+            htmlOut += `<li>${formatInlineMarkdown(bulletMatch[1])}</li>`;
+            continue;
+          }
+          if (inList) { htmlOut += '</ul>'; inList = false; }
+          htmlOut += `<p>${formatInlineMarkdown(line)}</p>`;
+        }
+        if (inList) htmlOut += '</ul>';
+        return htmlOut;
+      }
+
+      function cleanTextForSpeech(md) {
+        if (!md) return '';
+        return md
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+          .replace(/^#{1,6}\s+/gm, '')
+          .replace(/^\s*[-*•+]\s+/gm, '')
+          .replace(/[*_`~>#]/g, '')
+          .replace(/\n{2,}/g, '. ')
+          .replace(/\n/g, '. ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function stripSummaryPreamble(text) {
+        if (!text) return '';
+        let out = text.trim();
+        const patterns = [
+          /^(?:¡?claro!?|por supuesto|con gusto|sin problema)[^\n.:]*[.:]\s*/i,
+          /^(?:aquí tienes|aquí está|te presento|este es|a continuación)[^\n.:]*resumen[^\n.:]*[.:]\s*/i,
+          /^resumen(?: del video)?\s*[.:]\s*/i
+        ];
+        for (const p of patterns) {
+          out = out.replace(p, '');
+        }
+        return out.trim();
+      }
+
+      function renderSummary() {
+        summaryContent.innerHTML = markdownToHtml(state.summaryText);
+      }
+
+      function renderChat() {
+        chatMessagesEl.innerHTML = '';
+        state.chatMessages.forEach((m) => {
+          const wrap = document.createElement('div');
+          wrap.className =
+            m.role === 'user' ? 'flex justify-end' : 'flex justify-start';
+          const bubble = document.createElement('div');
+          bubble.className =
+            m.role === 'user'
+              ? 'max-w-[85%] px-3.5 py-2 rounded-2xl rounded-br-sm bg-rose-600 text-white text-xs leading-relaxed'
+              : 'max-w-[85%] px-3.5 py-2 rounded-2xl rounded-bl-sm bg-slate-100 text-slate-800 text-xs leading-relaxed';
+          bubble.textContent = m.text;
+          wrap.appendChild(bubble);
+          chatMessagesEl.appendChild(wrap);
+        });
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      }
+
+      function renderAll() {
+        updateStyleChipsUI();
+        selectSpeechRate.value = String(state.speechRate);
+        renderVideoHeader();
+        renderSummary();
+        renderChat();
+        inputApiKey.value = state.apiKey;
+        inputApiKeyBackup.value = state.apiKeyBackup;
+        updateAudioUI();
+      }
+
+      // Event listeners
+      btnTabScan.addEventListener('click', () => setTab('scan'));
+      btnTabSummary.addEventListener('click', () => setTab('summary'));
+      btnTabSettings.addEventListener('click', () => setTab('settings'));
+      btnQuickScan.addEventListener('click', () => setTab('scan'));
+
+      btnCopyError.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(geminiErrorText.textContent);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = geminiErrorText.textContent;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast('Error copiado', 'success');
+        } catch (e) {}
+      });
+      inputCameraZoom.addEventListener('input', (e) => {
+        applyCameraZoom(parseFloat(e.target.value) || 1);
+      });
+      inputQrFile.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          decodeQrFromFile(e.target.files[0]);
+          e.target.value = '';
+        }
+      });
+
+      btnEmptyGoScan.addEventListener('click', () => setTab('scan'));
+
+      formManualUrl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleDetectedUrl(inputManualUrl.value);
+      });
+
+      btnGenerateFromText.addEventListener('click', async () => {
+        const txt = inputCustomTranscript.value.trim();
+        if (!txt) {
+          showToast('Pega primero la transcripción o notas del video.', 'error');
+          return;
+        }
+        state.video.transcriptContext = txt;
+        await applySummaryStyle(state.summaryStyle);
+        showToast('Resumen generado', 'success');
+      });
+
+      document.querySelectorAll('.chip-style').forEach((btn) => {
+        btn.addEventListener('click', () => applySummaryStyle(btn.dataset.style));
+      });
+
+      btnCopySummary.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(summaryContent.innerText || state.summaryText);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = summaryContent.innerText || state.summaryText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast('Resumen copiado al portapapeles', 'success');
+        } catch (e) {
+          showToast('No se pudo copiar el texto.', 'error');
+        }
+      });
+
+      document.querySelectorAll('.btn-suggest').forEach((btn) => {
+        btn.addEventListener('click', () => handleChatSubmit(btn.textContent));
+      });
+
+      formChat.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = inputChat.value;
+        inputChat.value = '';
+        handleChatSubmit(val);
+      });
+
+      btnAudioToggle.addEventListener('click', toggleAudio);
+      btnAudioStop.addEventListener('click', stopAudio);
+      selectSpeechRate.addEventListener('change', (e) => {
+        state.speechRate = parseFloat(e.target.value) || 1;
+        try {
+          localStorage.setItem('qrtube_speech_rate', String(state.speechRate));
+        } catch (err) {}
+        if (state.isSpeaking) {
+          stopAudio();
+          toggleAudio();
+        }
+      });
+
+      btnSaveSettings.addEventListener('click', () => {
+        state.apiKey = inputApiKey.value.trim();
+        state.apiKeyBackup = inputApiKeyBackup.value.trim();
+        state.selectedVoiceURI = selectVoice.value;
+        try {
+          localStorage.setItem('qrtube_gemini_key', state.apiKey);
+          localStorage.setItem('qrtube_gemini_key_backup', state.apiKeyBackup);
+          localStorage.setItem('qrtube_voice_uri', state.selectedVoiceURI);
+        } catch (e) {}
+        showToast('Configuración guardada', 'success');
+        setTab('summary');
+      });
+
+      btnClearKey.addEventListener('click', () => {
+        state.apiKey = '';
+        state.apiKeyBackup = '';
+        inputApiKey.value = '';
+        inputApiKeyBackup.value = '';
+        try {
+          localStorage.removeItem('qrtube_gemini_key');
+          localStorage.removeItem('qrtube_gemini_key_backup');
+        } catch (e) {}
+        showToast('Clave borrada');
+      });
+
+      // Init
+      if ('speechSynthesis' in window) {
+        populateVoices();
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+      renderAll();
+      setTab('summary');
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
